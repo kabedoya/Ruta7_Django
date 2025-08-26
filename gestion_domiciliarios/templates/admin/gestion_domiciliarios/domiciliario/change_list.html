@@ -1,0 +1,57 @@
+{% extends "admin/change_list.html" %}
+{% load static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <style>
+        #mapid {
+            height: 500px; 
+            width: 100%;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div id="mapid"></div>
+    {{ block.super }}
+{% endblock %}
+
+{% block footer %}
+    {{ block.super }}
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var map = L.map('mapid').setView([4.4388, -75.2322], 13); // Centered on Ibagué
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        var domiciliarios = {{ domiciliarios_json|safe }};
+        var markers = [];
+
+        var domiciliarioIcon = new L.Icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        domiciliarios.forEach(function(d) {
+            if (d.lat && d.lon) {
+                var marker = L.marker([d.lat, d.lon], {icon: domiciliarioIcon}).addTo(map)
+                    .bindPopup('<b>' + d.nombre + '</b>');
+                markers.push(marker);
+            }
+        });
+
+        if (markers.length > 0) {
+            var group = new L.featureGroup(markers);
+            map.fitBounds(group.getBounds().pad(0.5));
+        }
+    });
+    </script>
+{% endblock %}

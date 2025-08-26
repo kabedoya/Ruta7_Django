@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block title %}Ruta7 - Soluciones de Entrega{% endblock %}
+
+{% block content %}
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1567954131367-f5070e82d72c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 10rem 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .section {
+            padding: 5rem 0;
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: #007bff; /* Bootstrap primary color */
+            margin-bottom: 1rem;
+        }
+        .access-card {
+            transition: transform 0.3s ease-in-out;
+        }
+        .access-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Ruta7: Tu Aliado en Logística y Entregas</h1>
+            <p class="lead mt-3">Optimiza tus operaciones con nuestra plataforma integral de gestión de pedidos y domicilios.</p>
+            <a href="#funcionalidades" class="btn btn-primary btn-lg mt-4">Descubre nuestras funcionalidades</a>
+        </div>
+    </header>
+
+    <!-- Funcionalidades Section -->
+    <section id="funcionalidades" class="section bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Funcionalidades Clave</h2>
+                <p class="lead">Herramientas poderosas para una gestión eficiente.</p>
+            </div>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm p-4">
+                        <i class="fas fa-map-marked-alt feature-icon"></i>
+                        <h4 class="fw-bold">Creación y Seguimiento de Pedidos</h4>
+                        <p class="text-muted">Crea pedidos de forma intuitiva y sigue su estado en tiempo real desde la creación hasta la entrega.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm p-4">
+                        <i class="fas fa-motorcycle feature-icon"></i>
+                        <h4 class="fw-bold">Gestión de Domiciliarios</h4>
+                        <p class="text-muted">Asigna pedidos a tus domiciliarios, optimiza rutas y monitorea su ubicación en el mapa.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm p-4">
+                        <i class="fas fa-chart-line feature-icon"></i>
+                        <h4 class="fw-bold">Reportes y Análisis</h4>
+                        <p class="text-muted">Accede a informes detallados sobre el rendimiento de tus entregas y la actividad de tus domiciliarios.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtudes del Sistema Section -->
+    <section id="virtudes" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">¿Por qué elegir Ruta7?</h2>
+                <p class="lead">Beneficios que impulsarán tu negocio.</p>
+            </div>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm p-4">
+                        <i class="fas fa-tachometer-alt feature-icon"></i>
+                        <h4 class="fw-bold">Eficiencia y Rapidez</h4>
+                        <p class="text-muted">Reduce tiempos de entrega y optimiza recursos con nuestra plataforma ágil.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm p-4">
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                        <h4 class="fw-bold">Seguridad y Confiabilidad</h4>
+                        <p class="text-muted">Garantiza la seguridad de tus entregas y la confianza de tus clientes.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm p-4">
+                        <i class="fas fa-hand-holding-usd feature-icon"></i>
+                        <h4 class="fw-bold">Optimización de Costos</h4>
+                        <p class="text-muted">Minimiza gastos operativos gracias a una gestión logística inteligente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accesos Section -->
+    <section id="accesos" class="section bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Accede a Ruta7</h2>
+                <p class="lead">Elige tu rol y comienza a gestionar tus entregas.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm p-4 text-center access-card">
+                        <i class="fas fa-user-tie feature-icon"></i>
+                        <h4 class="fw-bold">Clientes</h4>
+                        <p class="text-muted">Crea y gestiona tus pedidos, sigue tus entregas en tiempo real.</p>
+                        <a href="{% url 'gestion_clientes:login' %}" class="btn btn-outline-primary mt-3">Acceder como Cliente</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm p-4 text-center access-card">
+                        <i class="fas fa-truck-moving feature-icon"></i>
+                        <h4 class="fw-bold">Domiciliarios</h4>
+                        <p class="text-muted">Recibe asignaciones, optimiza tus rutas y reporta entregas.</p>
+                        <a href="#" class="btn btn-outline-secondary mt-3 disabled">Próximamente App Domiciliarios</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm p-4 text-center access-card">
+                        <i class="fas fa-user-shield feature-icon"></i>
+                        <h4 class="fw-bold">Administración</h4>
+                        <p class="text-muted">Control total sobre usuarios, pedidos y domiciliarios.</p>
+                        <a href="{% url 'admin:index' %}" class="btn btn-outline-info mt-3">Acceder al Panel Admin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section (Optional, can be integrated or removed) -->
+    <section id="nosotros" class="section bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="display-5 fw-bold">Sobre Ruta7</h2>
+                    <p>Somos una empresa comprometida con la innovación en logística, ofreciendo soluciones tecnológicas que transforman la manera en que se realizan las entregas. Nuestra misión es simplificar el proceso de envío y recepción, garantizando eficiencia, seguridad y satisfacción para todos nuestros usuarios.</p>
+                    <p>Con un equipo dedicado y una plataforma robusta, Ruta7 es la elección inteligente para tus necesidades de entrega.</p>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1587495588702-53f05391c891?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="img-fluid rounded shadow" alt="Equipo Ruta7" style="max-height: 350px; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

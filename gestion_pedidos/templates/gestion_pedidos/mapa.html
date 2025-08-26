@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Operaciones - Ruta7</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 0; }
+        #map { height: 100vh; }
+        .legend { padding: 6px 8px; font: 14px/16px Arial, Helvetica, sans-serif; background: white; background: rgba(255,255,255,0.8); box-shadow: 0 0 15px rgba(0,0,0,0.2); border-radius: 5px; }
+        .legend i { width: 18px; height: 18px; float: left; margin-right: 8px; opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script>
+        // 1. Inicializar el mapa (centrado en Ibagué)
+        const map = L.map('map').setView([4.4389, -75.2322], 13);
+
+        // 2. Añadir la capa de mapa base de OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        // 3. Cargar los datos desde el contexto de Django
+        const pedidos = JSON.parse('{{ pedidos_json|escapejs }}');
+        const domiciliarios = JSON.parse('{{ domiciliarios_json|escapejs }}');
+
+        // 4. Crear iconos personalizados
+        const pedidoIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        const domiciliarioIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        // 5. Añadir marcadores para los pedidos
+        pedidos.forEach(p => {
+            if (p.lat !== 0.0 && p.lon !== 0.0) { // Solo mostrar si hay coordenadas válidas
+                L.marker([p.lat, p.lon], {icon: pedidoIcon}).addTo(map)
+                    .bindPopup(`<b>Pedido #${p.id}</b><br>${p.descripcion}<br>Estado: ${p.estado}`);
+            }
+        });
+
+        // 6. Añadir marcadores para los domiciliarios
+        domiciliarios.forEach(d => {
+            if (d.lat !== 0.0 && d.lon !== 0.0) { // Solo mostrar si hay coordenadas válidas
+                L.marker([d.lat, d.lon], {icon: domiciliarioIcon}).addTo(map)
+                    .bindPopup(`<b>${d.nombre}</b>`);
+            }
+        });
+
+        // 7. Añadir leyenda al mapa
+        const legend = L.control({position: 'bottomright'});
+
+        legend.onAdd = function (map) {
+            const div = L.DomUtil.create('div', 'info legend');
+            const labels = [
+                '<i style="background: #d43f3a"></i> Pedidos',
+                '<i style="background: #337ab7"></i> Domiciliarios'
+            ];
+            div.innerHTML = labels.join('<br>');
+            // Pequeño ajuste para que los colores coincidan con los iconos
+            div.querySelectorAll('i')[0].style.backgroundImage = `url(${pedidoIcon.options.iconUrl})`;
+            div.querySelectorAll('i')[0].style.backgroundSize = 'contain';
+            div.querySelectorAll('i')[1].style.backgroundImage = `url(${domiciliarioIcon.options.iconUrl})`;
+            div.querySelectorAll('i')[1].style.backgroundSize = 'contain';
+            return div;
+        };
+
+        legend.addTo(map);
+
+    </script>
+
+</body>
+</html>

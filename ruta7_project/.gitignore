@@ -1,0 +1,28 @@
+# Entorno virtual
+venv/
+env/
+
+# Archivos compilados de Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Archivos de base de datos locales
+db.sqlite3
+
+# Archivos estáticos generados
+staticfiles/
+media/
+
+# Archivos de Django que no quieres versionar
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+
+# Migraciones (opcional, depende de si quieres versionarlas)
+*/migrations/__pycache__/
+*/migrations/*.pyc
+*/migrations/*.pyo
+*/migrations/*.pyd

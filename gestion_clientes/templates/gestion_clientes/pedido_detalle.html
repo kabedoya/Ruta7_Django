@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle de Pedido #{{ pedido.id }} - Ruta7{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Detalle de Pedido #{{ pedido.id }}</h1>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            InformaciÃ³n del Pedido
+        </div>
+        <div class="card-body">
+            <p><strong>DescripciÃ³n:</strong> {{ pedido.descripcion }}</p>
+            <p><strong>DirecciÃ³n de Recogida:</strong> {{ pedido.direccion_recogida }}</p>
+            <p><strong>DirecciÃ³n de Entrega:</strong> {{ pedido.direccion_entrega }}</p>
+            <p><strong>Estado:</strong> <span class="badge bg-{% if pedido.estado == 'pendiente' %}warning{% elif pedido.estado == 'asignado' %}info{% elif pedido.estado == 'en_camino' %}primary{% elif pedido.estado == 'entregado' %}success{% else %}secondary{% endif %}">{{ pedido.get_estado_display }}</span></p>
+            {% if pedido.domiciliario_asignado %}
+                <p><strong>Domiciliario Asignado:</strong> {{ pedido.domiciliario_asignado.nombre }}</p>
+            {% else %}
+                <p><strong>Domiciliario Asignado:</strong> AÃºn no asignado</p>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if pedido.estado == 'en_camino' and domiciliario_json != 'null' %}
+    <div class="card mb-4">
+        <div class="card-header">
+            UbicaciÃ³n del Domiciliario
+        </div>
+        <div class="card-body">
+            <div id="map" style="height: 400px;"></div>
+        </div>
+    </div>
+    {% elif pedido.estado == 'en_camino' and domiciliario_json == 'null' %}
+    <div class="alert alert-warning" role="alert">
+        El domiciliario asignado aÃºn no ha reportado su ubicaciÃ³n.
+    </div>
+    {% endif %}
+
+    <a href="{% url 'clientes:dashboard' %}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Volver al Panel</a>
+</div>
+
+{% if pedido.estado == 'en_camino' and domiciliario_json != 'null' %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+    const domiciliarioData = JSON.parse('{{ domiciliario_json|escapejs }}');
+
+    if (domiciliarioData) {
+        const map = L.map('map').setView([domiciliarioData.lat, domiciliarioData.lon], 15);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        const domiciliarioIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        L.marker([domiciliarioData.lat, domiciliarioData.lon], {icon: domiciliarioIcon}).addTo(map)
+            .bindPopup(`<b>${domiciliarioData.nombre}</b><br>Tu domiciliario`).openPopup();
+
+        // Add a marker for the delivery address of the order
+        const pedidoLat = {{ pedido.latitud }};
+        const pedidoLon = {{ pedido.longitud }};
+        const pedidoIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+        L.marker([pedidoLat, pedidoLon], {icon: pedidoIcon}).addTo(map)
+            .bindPopup(`<b>Destino del Pedido</b><br>{{ pedido.direccion_entrega }}`);
+
+        // Fit map to markers
+        const group = new L.featureGroup([L.marker([domiciliarioData.lat, domiciliarioData.lon]), L.marker([pedidoLat, pedidoLon])]);
+        map.fitBounds(group.getBounds().pad(0.5));
+
+    }
+</script>
+{% endif %}
+{% endblock %}
